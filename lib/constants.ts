@@ -28,13 +28,14 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
   {
     title: '《方向》',
     items: [
+      { value: '0', label: '矢印なし', img: 'direction0.svg' },
       { value: '1', label: '1方向', img: 'direction1.svg' },
       { value: '2', label: '2方向', img: 'direction2.svg' },
       { value: '3', label: '3方向', img: 'direction3.svg' },
       { value: '4', label: '4方向', img: 'direction4.svg' },
       { value: '5', label: '5方向以上', img: 'direction5.svg' },
-      { value: '十字路', label: '十字路', img: 'crossimg_2.svg' },
-      { value: '丁字路', label: '丁字路', img: 'crossimg_stp.svg' },
+      { value: '十字', label: '十字路', img: 'crossroads.svg' },
+      { value: '丁字', label: '丁字路', img: 't_jct.svg' },
       { value: 'カーブ', label: 'カーブ', img: 'curve.svg' },
       { value: 'ランプ', label: 'ランプ', img: 'ramp.svg' },
       { value: '線路', label: '線路', img: 'rail.svg' },
@@ -43,7 +44,6 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
       { value: '立体', label: '立体交差', img: 'gsi.svg' },
       { value: '変形', label: '変形交差点', img: 'special.svg' },
       { value: '赤矢', label: '赤矢印', img: 'red_arrow.svg' },
-      { value: '矢印なし', label: '矢印なし', img: 'crossimg_x.svg' },
     ],
   },
   {
@@ -56,13 +56,17 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
       { value: '車高', label: '車高制限', img: 'height.svg' },
       { value: '車種', label: '車種制限', img: 'type.svg' },
       { value: '禁止', label: '進入禁止', img: 'keepout.svg' },
-      { value: '標識', label: '他標識', img: 'elsemark.svg' },
+      { value: '指定', label: '指定方向以外進行禁止', img: 'dir_spec.svg' },
       { value: '信号', label: '信号', img: 'signal.svg' },
-      { value: '駅', label: '駅', img: 'station.svg' },
+      { value: '国駅', label: '駅(国鉄型)', img: 'station.svg' },
+      { value: '汎駅', label: '駅', img: 'station2.svg' },
       { value: '修正', label: '修正跡', img: 'revision.svg' },
       { value: 'ツートン', label: 'ツートン', img: 'two-tone.svg' },
       { value: '角丸', label: '角丸', img: 'rounded_corners.svg' },
       { value: '矢印外', label: '矢印外標識', img: 'outsign.jpg' },
+      { value: '踏切', label: '踏切', img: 'crossing.svg' },
+      { value: '駐車', label: '駐車場', img: 'parking.svg' },
+      { value: '白地', label: '白地', img: 'WhiteBackground.jpg' },
     ],
   },
   {
@@ -71,8 +75,17 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
       { value: '旧式', label: 'レトロ', img: 'retro.jpg' },
       { value: '公団', label: '公団ｺﾞｼｯｸ', img: 'HighwayGothic.jpg' },
       { value: '無英', label: '英語表記無', img: 'noEN.jpg' },
+      { value: '異字体', label: '字体混在', img: 'typefaces.jpg' },
     ],
   },
+  {
+    title: '《立地》',
+    items: [
+      { value: '歩道橋', label: '歩道橋', img: 'footbridge.svg' },
+      { value: '高架', label: '高架', img: 'overpass.svg' },
+    ],
+  },
+      
 ];
 
 export const IMAGE_BASE = 'https://sesso-richu.github.io/bgs_images';
