@@ -212,6 +212,7 @@ export default function AdvancedSearchModal({ open, applied, onApply, onClear, o
                               <img
                                 src={`/img/${f.img}`}
                                 alt=""
+                                loading="lazy"
                                 onError={(e) => {
                                   e.currentTarget.style.display = 'none';
                                 }}
