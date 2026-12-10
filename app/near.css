@@ -16,18 +16,18 @@
 .near-row label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .near-km { width: 5.5em; padding: 6px 8px; border: 1px solid #cccccc; font-size: 16px; box-sizing: border-box; }
 .near-km:focus { outline: none; border-color: #3498db; }
-.near-error { color: #c0392b; font-size: 12px; margin: 4px 0 8px 0; }
+.near-error { color: #c0392b; font-size: 14px; margin: 4px 0 8px 0; }
 .near-buttons { display: flex; gap: 8px; }
-.near-btn { flex: 1; border: none; padding: 9px 10px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.near-btn { flex: 1; border: none; padding: 9px 10px; font-size: 16px; cursor: pointer; white-space: nowrap; }
 .near-btn-primary { background: #3498db; color: #ffffff; }
 .near-btn-primary:disabled { background: #9bc4e2; cursor: default; }
 .near-btn-secondary { background: #bdc3c7; color: #2c3e50; }
 .near-share { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ffffff; }
-.near-warn { font-size: 12px; color: #8a6d3b; background: #ffffff; padding: 6px 8px; margin: 8px 0 0 0; line-height: 1.5; }
+.near-warn { font-size: 14px; color: #8a6d3b; background: #ffffff; padding: 6px 8px; margin: 8px 0 0 0; line-height: 1.5; }
 
 #map.pick-mode, #map.pick-mode .leaflet-interactive, #map.pick-mode .leaflet-grab { cursor: crosshair; }
 
-.card-distance { font-size: 12px; margin: 0; color: #d35400; font-weight: bold; }
+.card-distance { font-size: 14px; margin: 0; color: #d35400; font-weight: bold; }
 
 @media screen and (max-width: 768px) {
   .near-panel { left: 10px; right: 56px; width: auto; max-width: none; }
