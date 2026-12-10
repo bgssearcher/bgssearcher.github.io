@@ -93,7 +93,7 @@ export default function NearPanel({ open, near, busy, message, onApply, onClear,
 
       <div className="near-buttons">
         <button className="near-btn near-btn-primary" onClick={apply} disabled={busy}>
-          {busy ? '現在地を取得中…' : near ? 'この条件で更新' : 'この条件で表示'}
+          {busy ? '現在地を取得中…' : near ? '更新' : '適用'}
         </button>
         {near && (
           <button className="near-btn near-btn-secondary" onClick={onClear}>
