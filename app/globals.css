@@ -86,9 +86,9 @@ body {
 .card-img { width: 100px; height: 100px; object-fit: cover; background: #ffffff; flex-shrink: 0; }
 .card-info { padding: 10px; display: flex; flex-direction: column; justify-content: center; gap: 4px; flex-grow: 1; overflow: hidden; }
 .data-card.active .card-info { justify-content: flex-start; }
-.card-name { font-size: 14px; font-weight: bold; margin: 0; color: #2c3e50; }
-.card-address { font-size: 12px; margin: 0; color: #666666; }
-.card-detail { font-size: 12px; margin: 4px 0 0 0; padding-top: 4px; display: none; padding-right: 5px; word-break: break-all;
+.card-name { font-size: 16px; font-weight: bold; margin: 0; color: #2c3e50; }
+.card-address { font-size: 14px; margin: 0; color: #666666; }
+.card-detail { font-size: 14px; margin: 4px 0 0 0; padding-top: 4px; display: none; padding-right: 5px; word-break: break-all;
               color: #2c3e50; border-top: 1px solid #ddd; }
 .data-card.active .card-detail { display: block; }
 .no-data { text-align: center; padding: 40px; font-size: 14px; width: 100%; box-sizing: border-box; background: #ffffff; color: #666666; }
@@ -131,8 +131,8 @@ body {
 .modal-col-left, .modal-col-right { flex: 1; overflow-y: auto; padding-right: 10px; -webkit-overflow-scrolling: touch; }
 .modal-col-right { border-left: 1px solid #ffffff; padding-left: 10px; }
 
-.form-group { margin-bottom: 15px; border-radius:0; }
-.form-group label { display: block; font-size: 18px; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 16px; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
 .form-row-2col { display: flex; gap: 15px; }
 .form-row-2col .form-group { flex: 1; }
 .modal-body input[type="text"], .modal-body select { width: 100%; padding: 10px; border: 1px solid #ddd;
@@ -316,13 +316,13 @@ body {
 .filter-chip {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
   padding: 5px 8px 5px 10px; border: 1px solid #3498db;
-  background: #ebf5fb; color: #2c3e50; font-size: 12px; line-height: 1.2; cursor: pointer;
+  background: #ebf5fb; color: #2c3e50; font-size: 14px; line-height: 1.2; cursor: pointer;
 }
 .filter-chip .chip-text { max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .filter-chip .chip-x { color: #3498db; font-size: 14px; line-height: 1; }
 .filter-chip-clear {
   flex-shrink: 0; padding: 5px 10px; border: 1px solid #bdc3c7;
-  background: #ffffff; color: #555555; font-size: 12px; line-height: 1.2; cursor: pointer;
+  background: #ffffff; color: #555555; font-size: 14px; line-height: 1.2; cursor: pointer;
 }
 .filter-chip-clear:hover { background: #eef2f5; }
 @media screen and (max-width: 768px) {
