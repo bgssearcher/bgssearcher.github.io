@@ -27,7 +27,7 @@
 
 #map.pick-mode, #map.pick-mode .leaflet-interactive, #map.pick-mode .leaflet-grab { cursor: crosshair; }
 
-.card-distance { font-size: 14px; margin: 0; color: #d35400; font-weight: bold; }
+.card-distance { font-size: 13px; margin: 0; color: #d35400; font-weight: bold; }
 
 @media screen and (max-width: 768px) {
   .near-panel { left: 10px; right: 56px; width: auto; max-width: none; }
