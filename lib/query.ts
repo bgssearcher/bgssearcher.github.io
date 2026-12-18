@@ -35,7 +35,7 @@ export function buildFilter(q: string, adv: AdvFilters): { key: 'and' | 'or'; va
 
   likeWords('place_n', q);
   if (adv.prefs.length > 0) conds.push(`prefecture.in.(${adv.prefs.map(quote).join(',')})`);
-  if (adv.roadType) conds.push(`road_type.eq.${quote(adv.roadType)}`);
+  if (adv.roadTypes.length > 0) conds.push(`road_type.in.(${adv.roadTypes.map(quote).join(',')})`);
   likeWords('road_n', adv.road);
   likeWords('address_n', adv.addr);
   likeWords('cross_n', adv.cross);

@@ -5,7 +5,7 @@ import type { AdvFilters, NearSpec } from './types';
 
 export const EMPTY_ADV: AdvFilters = {
   prefs: [],
-  roadType: '',
+  roadTypes: [],
   road: '',
   addr: '',
   cross: '',
@@ -19,7 +19,7 @@ export function hasFilter(q: string, adv: AdvFilters): boolean {
   return (
     q.trim() !== '' ||
     adv.prefs.length > 0 ||
-    adv.roadType !== '' ||
+    adv.roadTypes.length > 0 ||
     adv.road.trim() !== '' ||
     adv.addr.trim() !== '' ||
     adv.cross.trim() !== '' ||
@@ -81,7 +81,7 @@ export function parseUrl(search: string): UrlState {
     view: parseView(p.get('view')),
     adv: {
       prefs: list('pref'),
-      roadType: p.get('type') ?? '',
+      roadTypes: list('type'),
       road: p.get('road') ?? '',
       addr: p.get('addr') ?? '',
       cross: p.get('cross') ?? '',
@@ -97,7 +97,7 @@ export function buildQueryString(q: string, adv: AdvFilters, keepId: string | nu
   if (keepId) p.set('id', keepId);
   if (q.trim()) p.set('q', q.trim());
   if (adv.prefs.length > 0) p.set('pref', adv.prefs.join(','));
-  if (adv.roadType) p.set('type', adv.roadType);
+  if (adv.roadTypes.length > 0) p.set('type', adv.roadTypes.join(','));
   if (adv.road.trim()) p.set('road', adv.road.trim());
   if (adv.addr.trim()) p.set('addr', adv.addr.trim());
   if (adv.cross.trim()) p.set('cross', adv.cross.trim());

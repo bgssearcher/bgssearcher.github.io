@@ -384,3 +384,7 @@ button, input, select, textarea { font-family: inherit; }
 @media screen and (max-width: 768px) {
   .about-page .about-main { padding: 20px 15px; }
 }
+
+/* 道路種別のドロップダウン（右側の列なので、右端にそろえる） */
+.road-dropdown-panel { left: auto; right: 0; width: 180px; }
+.road-checkbox-list { display: flex; flex-direction: column; gap: 12px; }

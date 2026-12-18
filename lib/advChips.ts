@@ -26,11 +26,11 @@ export function advChips(adv: AdvFilters): AdvChip[] {
   for (const p of adv.prefs) {
     chips.push({ key: 'pref:' + p, label: p, remove: (a) => ({ ...a, prefs: a.prefs.filter((x) => x !== p) }) });
   }
-  if (adv.roadType) {
+  for (const t of adv.roadTypes) {
     chips.push({
-      key: 'type',
-      label: '種別：' + (ROAD_TYPE_LABEL[adv.roadType] ?? adv.roadType),
-      remove: (a) => ({ ...a, roadType: '' }),
+      key: 'type:' + t,
+      label: '種別：' + (ROAD_TYPE_LABEL[t] ?? t),
+      remove: (a) => ({ ...a, roadTypes: a.roadTypes.filter((x) => x !== t) }),
     });
   }
   for (const [k, name] of TEXT_FIELDS) {
@@ -61,7 +61,7 @@ export function advChips(adv: AdvFilters): AdvChip[] {
 export function advKinds(adv: AdvFilters): number {
   return (
     (adv.prefs.length > 0 ? 1 : 0) +
-    (adv.roadType ? 1 : 0) +
+    (adv.roadTypes.length > 0 ? 1 : 0) +
     TEXT_FIELDS.filter(([k]) => adv[k].trim() !== '').length +
     (adv.feats.length > 0 ? 1 : 0)
   );

@@ -55,13 +55,21 @@ function HelpBox({ id, open }: { id: string; open: boolean }) {
   );
 }
 
+const ROAD_TYPES = [
+  { value: '国道', label: '国道' },
+  { value: '県道', label: '都道府県道' },
+  { value: 'その他', label: 'その他' },
+];
+
 export default function AdvancedSearchModal({ open, applied, onApply, onClear, onClose }: Props) {
   // ダイアログの中で編集中の値（「適用」を押すまで検索には反映されない）
   const [draft, setDraft] = useState<AdvFilters>(applied);
   const [prefOpen, setPrefOpen] = useState(false);
+  const [typeOpen, setTypeOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState<Record<string, boolean>>({});
   const toggleHelp = (id: string) => setHelpOpen((o) => ({ ...o, [id]: !o[id] }));
   const prefRef = useRef<HTMLDivElement>(null);
+  const typeRef = useRef<HTMLDivElement>(null);
 
   // 開くたびに、適用中の条件で編集欄を初期化
   useEffect(() => {
@@ -75,6 +83,7 @@ export default function AdvancedSearchModal({ open, applied, onApply, onClear, o
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (prefRef.current && !prefRef.current.contains(e.target as Node)) setPrefOpen(false);
+      if (typeRef.current && !typeRef.current.contains(e.target as Node)) setTypeOpen(false);
     };
     document.addEventListener('click', handler, true);
     return () => document.removeEventListener('click', handler, true);
@@ -96,6 +105,16 @@ export default function AdvancedSearchModal({ open, applied, onApply, onClear, o
     if (isRegionChecked(region)) set('prefs', draft.prefs.filter((p) => !ps.includes(p)));
     else set('prefs', Array.from(new Set([...draft.prefs, ...ps])));
   };
+
+  const toggleType = (value: string) =>
+    set('roadTypes', draft.roadTypes.includes(value) ? draft.roadTypes.filter((t) => t !== value) : [...draft.roadTypes, value]);
+
+  const typeLabel =
+    draft.roadTypes.length === 0
+      ? 'すべて'
+      : draft.roadTypes.length === 1
+        ? (ROAD_TYPES.find((t) => t.value === draft.roadTypes[0])?.label ?? draft.roadTypes[0])
+        : `${draft.roadTypes.length}種別を選択中`;
 
   const toggleFeat = (value: string) =>
     set('feats', draft.feats.includes(value) ? draft.feats.filter((f) => f !== value) : [...draft.feats, value]);
@@ -164,14 +183,24 @@ export default function AdvancedSearchModal({ open, applied, onApply, onClear, o
                   </div>
                 </div>
 
-                <div className="form-group">
+                <div className="form-group" style={{ position: 'relative' }} ref={typeRef}>
                   <label>道路種別</label>
-                  <select value={draft.roadType} onChange={(e) => set('roadType', e.target.value)}>
-                    <option value="">すべて</option>
-                    <option value="国道">国道</option>
-                    <option value="県道">都道府県道</option>
-                    <option value="その他">その他</option>
-                  </select>
+                  <div className="pref-dropdown-trigger" onClick={() => setTypeOpen((v) => !v)}>
+                    <span>{typeLabel}</span>
+                    <span className="dropdown-icon">▼</span>
+                  </div>
+                  <div className={'pref-dropdown-panel road-dropdown-panel' + (typeOpen ? ' show' : '')}>
+                    <div className="road-checkbox-list">
+                      <label className="pref-checkbox-label" style={{ color: '#3498db' }}>
+                        <input type="checkbox" checked={draft.roadTypes.length === 0} onChange={() => set('roadTypes', [])} /> すべて
+                      </label>
+                      {ROAD_TYPES.map((t) => (
+                        <label key={t.value} className="pref-checkbox-label">
+                          <input type="checkbox" checked={draft.roadTypes.includes(t.value)} onChange={() => toggleType(t.value)} /> {t.label}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
 

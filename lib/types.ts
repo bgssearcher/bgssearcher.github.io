@@ -22,7 +22,7 @@ export interface SignDetail {
 // 「詳細検索」ダイアログで設定する条件
 export interface AdvFilters {
   prefs: string[];     // 空 = すべて
-  roadType: string;    // '' = すべて
+  roadTypes: string[];  // 空 = すべて
   road: string;
   addr: string;
   cross: string;
