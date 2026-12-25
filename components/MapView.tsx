@@ -397,17 +397,13 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
     if (zoomedFor.current === selection) return; // 範囲の取り直しで data だけ変わったときは動かさない
     zoomedFor.current = selection;
 
-    const adjustForMobile = () => {
-      if (window.innerWidth <= 768 && sidebarOpenRef.current) {
-        map.panBy([0, window.innerHeight * 0.18], { animate: true });
-      }
-    };
+    // 看板を置きたい位置（ズーム16）にするための、地図の中心。スマホでリストが開いているときは、ピンを少し上に置く
     map.stop();
-    cluster.zoomToShowLayer(marker, () => {
-      map.setView(marker.getLatLng(), 16);
-      marker.setIcon(icons.selected);
-      adjustForMobile();
-    });
+    const shift = window.innerWidth <= 768 && sidebarOpenRef.current ? window.innerHeight * 0.18 : 0;
+    const want = map.unproject(map.project(marker.getLatLng(), 16).add([0, shift]), 16);
+    // すでに置きたい位置にあるなら動かさない（動かすと、そのぶんさらに上へずれてしまう）
+    const gap = map.getZoom() === 16 ? map.project(map.getCenter(), 16).distanceTo(map.project(want, 16)) : Infinity;
+    if (gap >= 10) map.setView(want, 16);
   }, [ready, selection, data]);
 
   return <div id="map" ref={containerRef} />;
