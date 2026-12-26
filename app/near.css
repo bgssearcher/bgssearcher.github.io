@@ -22,8 +22,6 @@
 .near-btn-primary { background: #3498db; color: #ffffff; }
 .near-btn-primary:disabled { background: #9bc4e2; cursor: default; }
 .near-btn-secondary { background: #bdc3c7; color: #2c3e50; }
-.near-share { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ffffff; }
-.near-warn { font-size: 14px; color: #8a6d3b; background: #ffffff; padding: 6px 8px; margin: 8px 0 0 0; line-height: 1.5; }
 
 #map.pick-mode, #map.pick-mode .leaflet-interactive, #map.pick-mode .leaflet-grab { cursor: crosshair; }
 

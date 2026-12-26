@@ -3,7 +3,14 @@
 import { IMAGE_BASE } from '../lib/constants';
 import type { Sign, SignDetail } from '../lib/types';
 
-const PLACEHOLDER = 'https://placehold.co/120x120?text=No+Image';
+// 画像がない／読み込めないときの絵（外部サイトに取りに行かず、ここに埋め込む）
+const svgImage = (text: string) =>
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#eef2f5"/><text x="60" y="66" font-size="14" text-anchor="middle" fill="#999" font-family="sans-serif">${text}</text></svg>`,
+  );
+const PLACEHOLDER = svgImage('No Image');
+const ERROR_IMAGE = svgImage('Error');
 
 interface Props {
   sign: Sign;
@@ -38,9 +45,11 @@ export default function DataCard({ sign, detail, active, onClick, onOpenImage, o
       <img
         className="card-img"
         src={thumb}
+        loading="lazy"
+        decoding="async"
         alt=""
         onError={(e) => {
-          e.currentTarget.src = 'https://placehold.co/120x120?text=Error';
+          e.currentTarget.src = ERROR_IMAGE;
         }}
         onClick={(e) => {
           e.stopPropagation();
