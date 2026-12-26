@@ -43,3 +43,26 @@
 .leaflet-bar a.link-button { display: flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer; background: #ffffff; }
 .leaflet-bar a.link-button.inactive { opacity: 0.45; }
 .link-button svg { display: block; pointer-events: none; }
+
+/* ---- 右上のボタンを、ひとまわり大きくする（ズームも、幅をそろえて大きくする） ---- */
+#map .leaflet-bar:not(.leaflet-control-zoom) a{ width: 40px; height: 40px; line-height: 40px; }
+#map .leaflet-control-zoom a { font-size: 26px; }
+#map .locate-icon { width: 24px; height: 24px; }
+#map .near-button svg, #map .link-button svg { width: 24px; height: 24px; }
+
+/* 半径パネルは、大きくなったボタンの左に置く（ボタンが10px太くなったぶん、右の余白を広げる） */
+.near-panel { right: 68px; max-width: calc(100% - 88px); }
+@media screen and (max-width: 768px) {
+  .near-panel { left: 10px; right: 66px; max-width: none; }
+}
+
+/* ---- 右上のツールバーを、ひとまわり大きくする（ズームは、そのまま） ---- */
+#map .map-tools a { width: 40px; height: 40px; line-height: 40px; }
+#map .locate-icon { width: 24px; height: 24px; }
+#map .near-button svg, #map .link-button svg { width: 24px; height: 24px; }
+
+/* 半径パネルは、大きくなったボタンの左に置く（ボタンが10px太くなったぶん、右の余白を広げる） */
+.near-panel { right: 68px; max-width: calc(100% - 88px); }
+@media screen and (max-width: 768px) {
+  .near-panel { left: 10px; right: 66px; max-width: none; }
+}

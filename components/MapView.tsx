@@ -119,7 +119,7 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
       summaryRef.current = L.layerGroup().addTo(map);
       nearLayerRef.current = L.layerGroup().addTo(map);
 
-      // ---- 現在地ボタン ----
+      // ---- 右上のツールバー（現在地・半径検索・リンクのコピーを、ひとつにつなげる） ----
       let tracking = false;
       let locMarker: LeafletTypes.CircleMarker | null = null;
       let locCircle: LeafletTypes.Circle | null = null;
@@ -129,64 +129,45 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
         const img = containerRef.current?.querySelector('.locate-icon') as HTMLImageElement | null;
         if (img) img.src = on ? '/img/locate-on.svg' : '/img/locate.svg';
       };
-      const locate = new L.Control({ position: 'topright' });
-      locate.onAdd = () => {
-        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
-        div.innerHTML = '<a class="locate-button" title="現在地を表示"><img class="locate-icon" src="/img/locate.svg" alt="" draggable="false"></a>';
-        const btn = div.querySelector('a') as HTMLElement;
-        div.addEventListener('click', (e) => {
-          e.stopPropagation();
+      const tools = new L.Control({ position: 'topright' });
+      tools.onAdd = () => {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control map-tools');
+        div.innerHTML =
+          '<a class="locate-button" role="button" title="現在地を表示" aria-label="現在地を表示"><img class="locate-icon" src="/img/locate.svg" alt="" draggable="false"></a>' +
+          '<a class="near-button" role="button" title="半径を指定して探す" aria-label="半径を指定して探す">' +
+          '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round">' +
+          '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle>' +
+          '<circle cx="12" cy="12" r="2" fill="#333333" stroke="none"></circle></svg></a>' +
+          '<a class="link-button" role="button" title="いまの検索条件のリンクをコピー" aria-label="いまの検索条件のリンクをコピー">' +
+          '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>' +
+          '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a>';
+        L.DomEvent.disableClickPropagation(div);
+        const locateBtn = div.querySelector('.locate-button') as HTMLElement;
+        locateBtn.addEventListener('click', (e) => {
           e.preventDefault();
           if (!tracking) {
             map.locate({ setView: true, maxZoom: 16, watch: true, enableHighAccuracy: true });
-            btn.style.backgroundColor = '#ebf5fb';
+            locateBtn.style.backgroundColor = '#ebf5fb';
             setLocateIcon(true);
           } else {
             map.stopLocate();
-            btn.style.backgroundColor = '#fff';
+            locateBtn.style.backgroundColor = '#fff';
             setLocateIcon(false);
           }
           tracking = !tracking;
         });
-        return div;
-      };
-      locate.addTo(map);
-
-      // ---- 半径検索ボタン（現在地ボタンの下） ----
-      const nearControl = new L.Control({ position: 'topright' });
-      nearControl.onAdd = () => {
-        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
-        div.innerHTML =
-          '<a class="near-button" role="button" title="半径を指定して探す" aria-label="半径を指定して探す">' +
-          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round">' +
-          '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle>' +
-          '<circle cx="12" cy="12" r="2" fill="#333333" stroke="none"></circle></svg></a>';
-        L.DomEvent.disableClickPropagation(div);
-        div.addEventListener('click', (e) => {
+        (div.querySelector('.near-button') as HTMLElement).addEventListener('click', (e) => {
           e.preventDefault();
           onToggleToolRef.current();
         });
-        return div;
-      };
-      nearControl.addTo(map);
-
-      // ---- 条件のリンクをコピーするボタン（半径検索ボタンの下） ----
-      const linkControl = new L.Control({ position: 'topright' });
-      linkControl.onAdd = () => {
-        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
-        div.innerHTML =
-          '<a class="link-button" role="button" title="いまの検索条件のリンクをコピー" aria-label="いまの検索条件のリンクをコピー">' +
-          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>' +
-          '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a>';
-        L.DomEvent.disableClickPropagation(div);
-        div.addEventListener('click', (e) => {
+        (div.querySelector('.link-button') as HTMLElement).addEventListener('click', (e) => {
           e.preventDefault();
           onCopyLinkRef.current();
         });
         return div;
       };
-      linkControl.addTo(map);
+      tools.addTo(map);
 
       // ---- 地図の中心の十字（「地図の中心」を指定するときの目印） ----
       const cross = L.DomUtil.create('div', 'map-crosshair', map.getContainer());
