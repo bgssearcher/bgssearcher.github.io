@@ -8,6 +8,7 @@ import type { Bounds, ViewInfo } from '../lib/geo';
 import { EMPTY_ADV, buildQueryString, hasFilter, parseUrl, viewSpecFrom } from '../lib/signs';
 import type { AdvFilters, ClusterCell, MapTarget, NearSpec, Selection, Sign, SignDetail } from '../lib/types';
 import AdvancedSearchModal from './AdvancedSearchModal';
+import CoverageModal from './CoverageModal';
 import MapView from './MapView';
 import NearPanel from './NearPanel';
 import Sidebar from './Sidebar';
@@ -46,6 +47,7 @@ export default function AokanbanApp() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [visibleCount, setVisibleCount] = useState(CHUNK_SIZE);
   const [modalOpen, setModalOpen] = useState(false);
+  const [coverageOpen, setCoverageOpen] = useState(false);   // 収録件数のポップアップを開いているか
   const [viewerSrc, setViewerSrc] = useState<string | null>(null);
   const [toast, setToast] = useState({ message: '', show: false });
 
@@ -490,6 +492,7 @@ export default function AokanbanApp() {
             toolActive={toolOpen}
             onCopyLink={copyConditionLink}
             linkReady={listMode}
+            onOpenCoverage={() => setCoverageOpen(true)}
           />
           <NearPanel
             open={toolOpen}
@@ -542,6 +545,8 @@ export default function AokanbanApp() {
         onClear={() => setAdv(EMPTY_ADV)}
         onClose={() => setModalOpen(false)}
       />
+
+      <CoverageModal open={coverageOpen} onClose={() => setCoverageOpen(false)} />
 
       <Toast message={toast.message} show={toast.show} />
     </>

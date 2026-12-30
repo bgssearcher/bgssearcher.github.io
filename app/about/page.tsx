@@ -142,52 +142,6 @@ export default function AboutPage() {
             <div className="update-date">2026年04月06日</div>
             <p className="about-text">神奈川県道208号（一部）、209号　浦賀駅前-走水２丁目周辺、川崎市温泉通り（一部）</p>
           </section>
-
-          <section className="about-section">
-            <h2 className="section-title">収録</h2>
-            <p className="about-text">
-              全325枚
-              <br />
-              （）内の数字は収録数 未完了は薄字
-            </p>
-
-            <h3 className="small-title">国道</h3>
-            <p className="about-text">国道133号（10）</p>
-            <p className="unfinished-text">
-              1号 3本橋-千鳥一丁目、浦島丘-青木橋（86）/15号 鶴見駅入口-神奈川二丁目（29）/16号 金沢八景駅前-金沢文庫駅前、桜木町一丁目-高島町 他（16）/24号（1）
-              134号（3）/159号（1）/246号（1）/296号（1）/299号（2）/409号（1）/411号（2）/467号 市役所前-片瀬東浜（6）
-            </p>
-            <p className="unfinished-text">横浜新道（2）</p>
-
-            <h3 className="small-title">埼玉県道</h3>
-            <p className="unfinished-text">11号（1）</p>
-
-            <h3 className="small-title">東京都道</h3>
-            <p className="about-text">2号（22）</p>
-            <p className="unfinished-text">
-              5号（1）/11号 鵜の木駅前交番前-丸子橋（3）/301号（1）/304号（1）/317号 大崎広小路-西五反田1丁目、大崎広小路-中原口（6）/318号（1）/409号 西新橋第二-芝五丁目（10）/415号（1）/421号（1）
-            </p>
-
-            <h3 className="small-title">神奈川県道</h3>
-            <p className="about-text">2号（40）/104号（1）/602号（2）</p>
-            <p className="unfinished-text">
-              6号（1）/12号 東神奈川駅前-岸根（14）/13号（2）/102号（3）/109号 青砥-110号交点（3）/139号（1）/140号 田奈駅前付近-堀の内（恩田地区）（4）/204号（1）/208号（1）/209号 横須賀市走水２丁目周辺-浦賀駅前（7）
-            </p>
-
-            <h3 className="small-title">山梨県道</h3>
-            <p className="unfinished-text">31号（2）</p>
-
-            <h3 className="small-title">岐阜県道</h3>
-            <p className="unfinished-text">287号（1）</p>
-
-            <h3 className="small-title">静岡県道</h3>
-            <p className="unfinished-text">54号（1）</p>
-
-            <h3 className="small-title">その他</h3>
-            <p className="about-text">埼玉県吉見町（1）</p>
-            <p className="about-text">東京都千代田区（1）/港区（1）/大田区（2）/渋谷区（1）</p>
-            <p className="about-text">神奈川県横浜市（24）/川崎市（2）</p>
-          </section>
         </div>
       </div>
     </div>

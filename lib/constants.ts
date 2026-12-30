@@ -56,7 +56,7 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
       { value: '車高', label: '車高制限', img: 'height.svg' },
       { value: '車種', label: '車種制限', img: 'type.svg' },
       { value: '禁止', label: '進入禁止', img: 'keepout.svg' },
-      { value: '指定', label: '指定方向以外進行禁止', img: 'dir_spec.svg' },
+      { value: '指定', label: '指定方向外進行禁止', img: 'dir_spec.svg' },
       { value: '信号', label: '信号', img: 'signal.svg' },
       { value: '国駅', label: '駅(国鉄型)', img: 'station.svg' },
       { value: '汎駅', label: '駅', img: 'station2.svg' },

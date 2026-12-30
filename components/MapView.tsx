@@ -31,10 +31,11 @@ interface Props {
   toolActive: boolean;                    // 半径パネルを開いているか（ボタンの色用）
   onCopyLink: () => void;                 // 条件のリンクをコピーするボタンが押されたとき
   linkReady: boolean;                     // コピーできる条件があるか（ボタンの濃さ用）
+  onOpenCoverage: () => void;             // 収録件数のボタンが押されたとき
   target: MapTarget | null;               // 指定の場所へ地図を動かす（共有リンク・ランダム用）
 }
 
-export default function MapView({ data, cells, selection, sidebarOpen, onMarkerClick, onViewChange, fitNonce, target, near, nearNonce, pickMode, onPick, onToggleTool, toolActive, onCopyLink, linkReady }: Props) {
+export default function MapView({ data, cells, selection, sidebarOpen, onMarkerClick, onViewChange, fitNonce, target, near, nearNonce, pickMode, onPick, onToggleTool, toolActive, onCopyLink, linkReady, onOpenCoverage }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletTypes.Map | null>(null);
   const clusterRef = useRef<any>(null);
@@ -66,6 +67,8 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
   onToggleToolRef.current = onToggleTool;
   const onCopyLinkRef = useRef(onCopyLink);
   onCopyLinkRef.current = onCopyLink;
+  const onOpenCoverageRef = useRef(onOpenCoverage);
+  onOpenCoverageRef.current = onOpenCoverage;
 
   // ---- 1. 地図を作る（ブラウザでだけ実行される） ----
   useEffect(() => {
@@ -141,7 +144,8 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
           '<a class="link-button" role="button" title="いまの検索条件のリンクをコピー" aria-label="いまの検索条件のリンクをコピー">' +
           '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>' +
-          '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a>';
+          '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a>' +
+          '<a class="record-button" role="button" title="収録件数を見る" aria-label="収録件数を見る"><img class="record-icon" src="/img/record.svg" alt="" draggable="false"></a>';
         L.DomEvent.disableClickPropagation(div);
         const locateBtn = div.querySelector('.locate-button') as HTMLElement;
         locateBtn.addEventListener('click', (e) => {
@@ -164,6 +168,10 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
         (div.querySelector('.link-button') as HTMLElement).addEventListener('click', (e) => {
           e.preventDefault();
           onCopyLinkRef.current();
+        });
+        (div.querySelector('.record-button') as HTMLElement).addEventListener('click', (e) => {
+          e.preventDefault();
+          onOpenCoverageRef.current();
         });
         return div;
       };
