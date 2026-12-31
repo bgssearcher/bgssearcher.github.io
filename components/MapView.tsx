@@ -137,14 +137,8 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
         const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control map-tools');
         div.innerHTML =
           '<a class="locate-button" role="button" title="現在地を表示" aria-label="現在地を表示"><img class="locate-icon" src="/img/locate.svg" alt="" draggable="false"></a>' +
-          '<a class="near-button" role="button" title="半径を指定して探す" aria-label="半径を指定して探す">' +
-          '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round">' +
-          '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle>' +
-          '<circle cx="12" cy="12" r="2" fill="#333333" stroke="none"></circle></svg></a>' +
-          '<a class="link-button" role="button" title="いまの検索条件のリンクをコピー" aria-label="いまの検索条件のリンクをコピー">' +
-          '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>' +
-          '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a>' +
+          '<a class="near-button" role="button" title="半径を指定して検索" aria-label="半径を指定して検索"><img class="near-icon" src="/img/near.svg" alt="" draggable="false"></a>' +
+          '<a class="link-button" role="button" title="現在の検索条件のリンクをコピー" aria-label="現在の検索条件のリンクをコピー"><img class="copy-icon" src="/img/copy.svg" alt="" draggable="false"></a>' +
           '<a class="record-button" role="button" title="収録件数を見る" aria-label="収録件数を見る"><img class="record-icon" src="/img/record.svg" alt="" draggable="false"></a>';
         L.DomEvent.disableClickPropagation(div);
         const locateBtn = div.querySelector('.locate-button') as HTMLElement;
@@ -304,7 +298,7 @@ export default function MapView({ data, cells, selection, sidebarOpen, onMarkerC
     if (!ready || !L || !layer) return;
     layer.clearLayers();
     if (!near) return;
-    const C = '#0096d6'; // 円の色（地図の、オレンジ・茶・緑・黄と見分けやすい青）
+    const C = '#3498db'; // 円の色（地図の、オレンジ・茶・緑・黄と見分けやすい青）
     // 白い縁取り（どんな背景でも円の線が見えるように、下に太めの白い線を敷く）
     L.circle([near.lat, near.lng], {
       radius: near.km * 1000,

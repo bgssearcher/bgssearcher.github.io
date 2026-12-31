@@ -31,7 +31,7 @@ export default function NearPanel({ open, near, busy, message, onApply, onClear,
   const [kmText, setKmText] = useState('5');
   const [localError, setLocalError] = useState('');
 
-  // 半径検索が始まったら（共有リンクで開いたときなども）、入力欄を、その半径に合わせる
+  // 半径検索が始まったら（共有リンクで開いたときなども）入力欄をその半径に合わせる
   useEffect(() => {
     if (near) setKmText(String(near.km));
   }, [near]);
@@ -51,7 +51,7 @@ export default function NearPanel({ open, near, busy, message, onApply, onClear,
   return (
     <div className="near-panel" onClick={(e) => e.stopPropagation()}>
       <div className="near-title">
-        <span>半径を指定して探す</span>
+        <span>半径を指定して検索</span>
         <button className="near-close" onClick={onClose} aria-label="閉じる">
           ×
         </button>
@@ -92,14 +92,14 @@ export default function NearPanel({ open, near, busy, message, onApply, onClear,
       {(localError || message) && <div className="near-error">{localError || message}</div>}
 
       <div className="near-buttons">
-        <button className="near-btn near-btn-primary" onClick={apply} disabled={busy}>
-          {busy ? '現在地を取得中…' : near ? '更新' : '適用'}
-        </button>
         {near && (
           <button className="near-btn near-btn-secondary" onClick={onClear}>
             解除
           </button>
         )}
+        <button className="near-btn near-btn-primary" onClick={apply} disabled={busy}>
+          {busy ? '現在地を取得中…' : near ? '更新' : '適用'}
+        </button>
       </div>
 
     </div>
