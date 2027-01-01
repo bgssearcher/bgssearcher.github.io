@@ -19,6 +19,7 @@ interface Props {
   onClick: () => void;
   onOpenImage: (src: string) => void;
   onCopyLink: (id: string) => void;
+  onCopyCoords: (text: string) => void;
 }
 
 // 距離の表示（1km未満はm、それ以上はkm）
@@ -27,7 +28,7 @@ function formatKm(km: number): string {
   return `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
 }
 
-export default function DataCard({ sign, detail, active, onClick, onOpenImage, onCopyLink }: Props) {
+export default function DataCard({ sign, detail, active, onClick, onOpenImage, onCopyLink, onCopyCoords }: Props) {
   const thumb = sign.hasImage ? `${IMAGE_BASE}/view/${sign.imgCode}_view.jpg` : PLACEHOLDER;
   const full = sign.hasImage ? `${IMAGE_BASE}/folder/${sign.imgCode}.jpg` : PLACEHOLDER;
 
@@ -72,6 +73,18 @@ export default function DataCard({ sign, detail, active, onClick, onOpenImage, o
             </>
           )}
           <b>座標:</b> {sign.lat}, {sign.lng}
+          <button
+            type="button"
+            title="座標をコピー"
+            aria-label="座標をコピー"
+            onClick={(e) => {
+              e.stopPropagation();
+              onCopyCoords(`${sign.lat}, ${sign.lng}`);
+            }}
+            style={{ background: 'none', border: 'none', padding: 6, margin: '-6px 0', verticalAlign: 'middle', cursor: 'pointer' }}
+          >
+            <img src="/img/coords_copy.svg" alt="" width={16} height={16} style={{ display: 'block' }} />
+          </button>
           <br />
           <b>地名:</b> {detail ? detail.place || '-' : '…'}
           <br />

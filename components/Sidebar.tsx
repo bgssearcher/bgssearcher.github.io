@@ -27,6 +27,7 @@ interface Props {
   onSelectCard: (id: string) => void;
   onOpenImage: (src: string) => void;
   onCopyLink: (id: string) => void;
+  onCopyCoords: (text: string) => void;
 }
 
 export default function Sidebar(p: Props) {
@@ -212,6 +213,7 @@ export default function Sidebar(p: Props) {
               onClick={() => p.onSelectCard(sign.id)}
               onOpenImage={p.onOpenImage}
               onCopyLink={p.onCopyLink}
+              onCopyCoords={p.onCopyCoords}
             />
           ))}
         </div>

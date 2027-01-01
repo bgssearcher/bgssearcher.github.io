@@ -331,6 +331,16 @@ export default function AokanbanApp() {
     [showToast],
   );
 
+  const copyCoords = useCallback(
+    (text: string) => {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast('座標をコピーしました'))
+        .catch(() => showToast('コピーできませんでした'));
+    },
+    [showToast],
+  );
+  
   // ---------- 半径検索 ----------
   const startNear = useCallback((spec: NearSpec) => {
     setNear(spec);
@@ -529,6 +539,7 @@ export default function AokanbanApp() {
             onSelectCard={selectCard}
             onOpenImage={setViewerSrc}
             onCopyLink={copyPermalink}
+            onCopyCoords={copyCoords}
           />
         </div>
       </div>
