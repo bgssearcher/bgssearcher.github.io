@@ -1,4 +1,4 @@
-// 地方 → 都道府県
+// 地方→都道府県
 export const REGION_MAP: Record<string, string[]> = {
   北海道東北: ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県'],
   関東: ['茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県'],
@@ -9,7 +9,7 @@ export const REGION_MAP: Record<string, string[]> = {
   九州沖縄: ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'],
 };
 
-// 詳細検索に表示する都道府県（データが増えたらここに足すだけ）
+// 詳細検索に表示する都道府県（データが増えたらここに足す）
 export const AVAILABLE_PREFS = [
   '埼玉県', '千葉県', '東京都', '神奈川県', '石川県', '山梨県', '岐阜県', '静岡県', '京都府',
 ];
@@ -23,7 +23,6 @@ export interface FeatureDef {
   img: string;   // public/img 内のファイル名
 }
 
-// 特徴チェックボックス（元のHTMLで1個ずつ書いていたものをデータ化）
 export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
   {
     title: '《方向》',
@@ -42,6 +41,7 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
       { value: '橋梁', label: '橋梁', img: 'bridge.svg' },
       { value: '連名', label: '連名', img: 'consecutive.svg' },
       { value: '立体', label: '立体交差', img: 'gsi.svg' },
+      { value: '幅員', label: '幅員の増減', img: 'width.svg' },
       { value: '変形', label: '変形交差点', img: 'special.svg' },
       { value: '赤矢', label: '赤矢印', img: 'red_arrow.svg' },
     ],
@@ -91,12 +91,12 @@ export const FEATURE_GROUPS: { title: string; items: FeatureDef[] }[] = [
 export const IMAGE_BASE = 'https://sesso-richu.github.io/bgs_images';
 export const CHUNK_SIZE = 30;
 
-// ---- 地図の範囲取得に関する設定 ----
-export const MIN_FETCH_ZOOM = 12;                                   // このズーム以上で、看板を1件ずつ取得する（これより引いた状態では、件数のまとまりを表示する）
+// 地図の範囲取得に関する設定
+export const MIN_FETCH_ZOOM = 12;                                   // このズーム以上で看板を1件ずつ取得する（これより引いた状態では件数のまとまりを表示する）
 export const INITIAL_CENTER: [number, number] = [35.6812, 139.7671]; // 開いたときの中心（東京駅付近）
 export const AREA_LIMIT = 300;                                      // 範囲取得で1回に受け取る最大件数
 export const SEARCH_LIMIT = 300;                                    // 検索で1回に受け取る最大件数
 
-// ---- radius search ----
+// radius search
 export const NEAR_MIN_KM = 0.1; // smallest radius (km)
 export const NEAR_MAX_KM = 100; // largest radius (km)
